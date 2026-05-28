@@ -27,6 +27,19 @@ body {
   margin-bottom: 20px;
 }
 
+.logo-container {
+  margin-bottom: 10px;
+}
+
+.logo {
+  max-width: 150px;
+  height: auto;
+}
+
+.logo-mobile {
+  display: none;
+}
+
 .header h1 {
   font-size: 2em;
   margin-bottom: 5px;
@@ -424,6 +437,54 @@ body {
   border-radius: 8px;
 }
 
+/* 图片放大 */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  color: white;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: #ccc;
+}
+
+.post-image,
+.post-image-full,
+.reply-image {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.post-image:hover,
+.post-image-full:hover,
+.reply-image:hover {
+  opacity: 0.85;
+}
+
 /* 响应式 */
 @media (max-width: 600px) {
   .container {
@@ -436,6 +497,14 @@ body {
 
   .header h1 {
     font-size: 1.5em;
+  }
+
+  .logo-desktop {
+    display: none;
+  }
+
+  .logo-mobile {
+    display: inline-block;
   }
 
   .toolbar {

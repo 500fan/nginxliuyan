@@ -20,6 +20,7 @@ const searchBtn = document.getElementById('searchBtn');
 document.addEventListener('DOMContentLoaded', () => {
   loadPosts();
   setupEventListeners();
+  setupLightbox();
 });
 
 // 设置事件监听
@@ -328,6 +329,32 @@ async function deletePost(postId) {
     alert('删除失败，请稍后重试');
     console.error('删除失败:', err);
   }
+}
+
+// 图片放大查看
+function setupLightbox() {
+  const lightbox = document.getElementById('imageLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.querySelector('.lightbox-close');
+
+  // 点击任意图片打开放大
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('.post-image, .post-image-full, .reply-image')) {
+      lightboxImg.src = e.target.src;
+      lightbox.style.display = 'flex';
+    }
+  });
+
+  // 关闭放大图
+  lightboxClose.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.style.display = 'none';
+    }
+  });
 }
 
 // 工具函数
